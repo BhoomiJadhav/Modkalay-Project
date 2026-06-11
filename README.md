@@ -40,7 +40,7 @@ npm run seed
 npm run dev
 ```
 
-API runs at **http://localhost:5000**
+API runs at **http://localhost:8000**
 
 ### 3. Frontend
 
