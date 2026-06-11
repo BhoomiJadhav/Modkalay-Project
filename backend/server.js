@@ -19,10 +19,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://quiet-sprite-560cd1.netlify.app",
-    ],
+    origin: ["http://localhost:5173", "https://modakalay.netlify.app/"],
     credentials: true,
   }),
 );
