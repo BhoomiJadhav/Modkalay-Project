@@ -22,7 +22,7 @@ export default function Workshops() {
   useEffect(() => {
     async function fetchWorkshops() {
       try {
-        const res = await fetch("/api/workshops");
+        const res = await fetch(`/api/workshops`);
         const data = await res.json();
         setWorkshops(data);
       } catch (err) {
