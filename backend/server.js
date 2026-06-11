@@ -21,7 +21,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://quiet-sprite-560cd1.netlify.app/",
+      "https://quiet-sprite-560cd1.netlify.app",
     ],
     credentials: true,
   }),
