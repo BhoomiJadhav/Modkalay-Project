@@ -2,7 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
+import { api } from "../api/client";
 gsap.registerPlugin(ScrollTrigger);
 
 const platformIcons = {
@@ -17,10 +17,20 @@ export default function Videos() {
   const [videos, setVideos] = useState([]);
   const [activeVideo, setActiveVideo] = useState(null);
 
+  // useEffect(() => {
+  //   fetch("/api/videos")
+  //     .then((res) => res.json())
+  //     .then((data) => setVideos(data))
+  //     .catch((err) => console.error(err));
+  // }, []);
+
   useEffect(() => {
-    fetch("/api/videos")
-      .then((res) => res.json())
-      .then((data) => setVideos(data))
+    api
+      .getVideos()
+      .then((data) => {
+        console.log(data);
+        setVideos(data);
+      })
       .catch((err) => console.error(err));
   }, []);
 
