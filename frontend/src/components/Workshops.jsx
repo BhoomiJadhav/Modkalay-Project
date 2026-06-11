@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { api } from "../api/client";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,8 +23,8 @@ export default function Workshops() {
   useEffect(() => {
     async function fetchWorkshops() {
       try {
-        const res = await fetch(`/api/workshops`);
-        const data = await res.json();
+        const data = await api.getWorkshops();
+        console.log("Workshops:", data); // optional for debugging
         setWorkshops(data);
       } catch (err) {
         console.error("Error fetching workshops:", err);
@@ -34,7 +35,6 @@ export default function Workshops() {
 
     fetchWorkshops();
   }, []);
-
   useGSAP(
     () => {
       gsap.from(".workshop-header", {
