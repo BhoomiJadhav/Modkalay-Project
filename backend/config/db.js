@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 let cached = global.mongoose;
 
@@ -7,17 +7,19 @@ if (!cached) {
 }
 
 export async function connectDB() {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/modakalay';
+  const uri = process.env.MONGODB_URI;
 
   if (cached.conn) {
     return cached.conn;
   }
 
   if (!cached.promise) {
-    cached.promise = mongoose.connect(uri).then((mongooseInstance) => mongooseInstance);
+    cached.promise = mongoose
+      .connect(uri)
+      .then((mongooseInstance) => mongooseInstance);
   }
 
   cached.conn = await cached.promise;
-  console.log('MongoDB connected');
+  console.log("MongoDB connected");
   return cached.conn;
 }
